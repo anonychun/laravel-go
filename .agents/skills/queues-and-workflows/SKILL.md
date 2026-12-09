@@ -30,6 +30,7 @@ package jobs
 
 import (
 	"context"
+	"uuid"
 
 	"go.laravel.com/model"
 
@@ -38,7 +39,7 @@ import (
 )
 
 type ProcessPodcast struct {
-	PodcastID int64
+	PodcastID uuid.UUID
 }
 
 func (j ProcessPodcast) Handle(ctx context.Context) error {
