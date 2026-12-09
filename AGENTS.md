@@ -1,6 +1,6 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with an Inertia + Svelte 5 + TypeScript + Tailwind frontend. Bun is the JavaScript runtime and package manager.
 
 ## Project Layout
 
@@ -13,7 +13,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia Svelte page components (`.svelte`).
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands
@@ -22,9 +22,10 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Install frontend dependencies: `bun install` (never use npm, yarn, or pnpm, and commit `bun.lock`)
+- Typecheck frontend: `bun run types:check`
+- Lint/format frontend: `bun run check` / `bun run check:fix`
+- Build frontend assets: `bun run build` (or `bun run build:ssr` for SSR, served with `bun run ssr`)
 
 ## Conventions
 
@@ -44,5 +45,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `inertia-frontend` — Building Inertia v3 + Svelte 5 + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
