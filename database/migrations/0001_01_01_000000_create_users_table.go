@@ -3,17 +3,18 @@ package migrations
 import (
 	"context"
 
+	"go.laravel.com/db"
 	"go.laravel.com/schema"
 	"go.laravel.com/session"
 )
 
 func createUsersTable(ctx context.Context) error {
 	err := schema.Create(ctx, "users", func(table *schema.Blueprint) {
-		table.ID()
-		table.String("name")
-		table.String("email").Unique()
+		table.UUID("id").Primary().Default(db.Raw("uuidv7()"))
+		table.Text("name")
+		table.Text("email").Unique()
 		table.Timestamp("email_verified_at").Nullable()
-		table.String("password")
+		table.Text("password")
 		table.RememberToken()
 		table.Timestamps()
 	})
