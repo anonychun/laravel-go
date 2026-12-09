@@ -17,18 +17,18 @@ Locate the docs directory for this project:
 
 Start with `<docs>/documentation.md` for the full table of contents, or open the guide you need directly:
 
-| Topic | Guide |
-| --- | --- |
-| App layout, config, services, context | `structure.md`, `configuration.md`, `services.md`, `context.md` |
-| Routing, handlers, middleware, requests, responses | `routing.md`, `handlers.md`, `middleware.md`, `requests.md`, `responses.md`, `urls.md` |
-| Validation & errors | `validation.md`, `errors.md` |
-| Models, relationships, factories, queries, migrations | `models.md`, `model-relationships.md`, `factories.md`, `queries.md`, `migrations.md`, `pagination.md` |
-| Auth, authorization, verification, passwords | `authentication.md`, `authorization.md`, `verification.md`, `passwords.md` |
-| Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
-| Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
-| Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
-| Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
-| Testing | `testing.md` |
+| Topic                                                      | Guide                                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| App layout, config, services, context                      | `structure.md`, `configuration.md`, `services.md`, `context.md`                                       |
+| Routing, handlers, middleware, requests, responses         | `routing.md`, `handlers.md`, `middleware.md`, `requests.md`, `responses.md`, `urls.md`                |
+| Validation & errors                                        | `validation.md`, `errors.md`                                                                          |
+| Models, relationships, factories, queries, migrations      | `models.md`, `model-relationships.md`, `factories.md`, `queries.md`, `migrations.md`, `pagination.md` |
+| Auth, authorization, verification, passwords               | `authentication.md`, `authorization.md`, `verification.md`, `passwords.md`                            |
+| Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md`              |
+| Cache, session, storage, HTTP client, rate limiting        | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md`                       |
+| Inertia, views, head metadata, Vite                        | `inertia.md`, `views.md`, `head.md`, `vite.md`                                                        |
+| Time, strings, console commands                            | `time.md`, `strings.md`, `console.md`                                                                 |
+| Testing                                                    | `testing.md`                                                                                          |
 
 ## 2. Code Philosophy & File Organization
 
@@ -40,7 +40,7 @@ Write idiomatic Go guided by Laravel's emphasis on clarity and developer ergonom
 - Extract a helper function or method when its name clarifies the caller, isolates a meaningful policy or decision, removes real duplication, or marks a distinct boundary. Do not extract mechanically to hit a line limit, and keep ordered steps together when splitting them would hide sequencing or force passing a bundle of intermediate state—ask whether the caller becomes a clearer explanation or merely shorter.
 - Prefer direct model queries, concrete types, and visible control flow over speculative abstractions. Use early-return guards and explicit error checks to keep the main path flat, keep explicit `if`/`switch` branches when they read clearer than dense expressions, and avoid repository interfaces or manager wrappers unless there is a real, immediate need.
 - Use single blank lines like paragraphs to separate logical phases (setup, guards, main work, final return), keeping tightly related lines together and avoiding blank lines immediately inside blocks.
-- Use comments sparingly—almost never. Let clear names and small functions explain the code; never write comments that narrate what a block does. When a rare `//` implementation comment is genuinely warranted for a non-obvious *why* (such as an external API quirk or subtle invariant), prefer a concise single line ending with `...`.
+- Use comments sparingly—almost never. Let clear names and small functions explain the code; never write comments that narrate what a block does. When a rare `//` implementation comment is genuinely warranted for a non-obvious _why_ (such as an external API quirk or subtle invariant), prefer a concise single line ending with `...`.
 - Be disciplined about creating new folders and files—split a file or package when it holds distinct responsibilities, not when it crosses a line count, and remember Go doesn't require one type per file:
   - Keep a model's authorization abilities and model-specific enums right in the model's file (e.g., `models/post.go`) unless the project already uses a separate `policies/` package, and keep factories in `database/factories/`.
   - Group related events by domain in a single file; if an app only has a handful of events or listeners, keeping them in one `events` or `listeners` file is completely fine. Split into domain files only when a file actually grows large.
@@ -48,23 +48,23 @@ Write idiomatic Go guided by Laravel's emphasis on clarity and developer ergonom
 
 ### Where Things Live
 
-| Thing | Location |
-| --- | --- |
-| Routes & rate limiters | `routes/` (`web.go`, `api.go`, `channels.go`), or `bootstrap/app.go` for global rate limiters |
-| Resource handlers | `handlers/` (one package per resource) |
-| Reusable HTTP middleware | The feature package it belongs to, such as `billing.Subscribed` in `billing/` (not a `middleware/` package — that name collides with `go.laravel.com/middleware`); attach it to routes with `.Middleware(...)`, using `bootstrap/app.go` only for global, `web`, or `api` middleware |
-| Custom validation rules | Inline with `rule.Func` or in the handler package if used once; `rules/` if reused |
-| Models, policies & factories | `models/` (keep model-specific enums and policies in the model file, or `policies/` if used); `database/factories/` for factories |
-| Reusable domain actions | `actions/` (group related actions by domain file, e.g., `actions/posts.go`, `actions/billing.go`) |
-| Queued jobs & job middleware | `jobs/` |
-| Workflows | `workflows/` |
-| Mailables | `mails/` |
-| Notifications | `notifications/` |
-| Events & listeners | `events/` and `listeners/` |
-| Feature flags | `features/` |
-| Console commands & schedule | `commands/` (`commands/schedule.go` for the schedule) |
-| Application service wiring | `services/services.go` |
-| Shared value objects, enums, custom errors & custom drivers | `support/` (organized by domain when needed, e.g., `support/billing/`) |
+| Thing                                                       | Location                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Routes & rate limiters                                      | `routes/` (`web.go`, `api.go`, `channels.go`), or `bootstrap/app.go` for global rate limiters                                                                                                                                                                                        |
+| Resource handlers                                           | `handlers/` (one package per resource)                                                                                                                                                                                                                                               |
+| Reusable HTTP middleware                                    | The feature package it belongs to, such as `billing.Subscribed` in `billing/` (not a `middleware/` package — that name collides with `go.laravel.com/middleware`); attach it to routes with `.Middleware(...)`, using `bootstrap/app.go` only for global, `web`, or `api` middleware |
+| Custom validation rules                                     | Inline with `rule.Func` or in the handler package if used once; `rules/` if reused                                                                                                                                                                                                   |
+| Models, policies & factories                                | `models/` (keep model-specific enums and policies in the model file, or `policies/` if used); `database/factories/` for factories                                                                                                                                                    |
+| Reusable domain actions                                     | `actions/` (group related actions by domain file, e.g., `actions/posts.go`, `actions/billing.go`)                                                                                                                                                                                    |
+| Queued jobs & job middleware                                | `jobs/`                                                                                                                                                                                                                                                                              |
+| Workflows                                                   | `workflows/`                                                                                                                                                                                                                                                                         |
+| Mailables                                                   | `mails/`                                                                                                                                                                                                                                                                             |
+| Notifications                                               | `notifications/`                                                                                                                                                                                                                                                                     |
+| Events & listeners                                          | `events/` and `listeners/`                                                                                                                                                                                                                                                           |
+| Feature flags                                               | `features/`                                                                                                                                                                                                                                                                          |
+| Console commands & schedule                                 | `commands/` (`commands/schedule.go` for the schedule)                                                                                                                                                                                                                                |
+| Application service wiring                                  | `services/services.go`                                                                                                                                                                                                                                                               |
+| Shared value objects, enums, custom errors & custom drivers | `support/` (organized by domain when needed, e.g., `support/billing/`)                                                                                                                                                                                                               |
 
 ## 3. Resource-Oriented, Lean Handlers
 

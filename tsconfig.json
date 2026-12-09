@@ -1,19 +1,24 @@
 {
-    "compilerOptions": {
-        "target": "ESNext",
-        "module": "ESNext",
-        "moduleResolution": "bundler",
-        "verbatimModuleSyntax": true,
-        "strict": true,
-        "noEmit": true,
-        "isolatedModules": true,
-        "esModuleInterop": true,
-        "skipLibCheck": true,
-        "forceConsistentCasingInFileNames": true,
-        "types": ["vite/client", "bun"],
-        "paths": {
-            "@/*": ["./resources/js/*"]
-        }
-    },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.svelte", "vite.config.ts", "svelte.config.js"]
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["vite/client", "bun"],
+    "paths": {
+      "@/*": ["./resources/js/*"]
+    }
+  },
+  "include": [
+    "resources/js/**/*.ts",
+    "resources/js/**/*.svelte",
+    "vite.config.ts",
+    "svelte.config.js"
+  ]
 }

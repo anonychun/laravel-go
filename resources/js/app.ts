@@ -1,9 +1,9 @@
-import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/svelte';
+import "../css/app.css"
+import { createInertiaApp } from "@inertiajs/svelte"
 
 void createInertiaApp({
-    serverHead: true,
-    progress: {
-        color: '#F53003',
-    },
-});
+  serverHead: true,
+  progress: {
+    color: "#F53003",
+  },
+})
