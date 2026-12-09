@@ -21,7 +21,7 @@ and one task.Run fan-out forking to three goroutines and joining them. On hover 
     points,
     scrollOnHover,
     type Bar,
-  } from "./artwork"
+  } from "#js/welcome/artwork.ts"
 
   const id = $props.id()
   const grain = `${id}-grain`

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import GoArtwork from "../welcome/GoArtwork.svelte"
+  import GoArtwork from "#js/welcome/GoArtwork.svelte"
 
   interface Props {
     laravelVersion: string

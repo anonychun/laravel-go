@@ -4,16 +4,14 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,
     "isolatedModules": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["vite/client", "bun"],
-    "paths": {
-      "@/*": ["./resources/js/*"]
-    }
+    "types": ["vite/client", "bun"]
   },
   "include": [
     "resources/js/**/*.ts",

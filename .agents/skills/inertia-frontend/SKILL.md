@@ -18,6 +18,8 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-go-apps/scripts
 
 Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Keep types used by only one page in the page file.
 
+Import local files through the subpath imports in `package.json`: `#js/*` maps to `resources/js/*` and `#css/*` maps to `resources/css/*`. Never use relative imports such as `./` or `../`. Write the full file extension, as in `#js/welcome/artwork.ts` or `#js/components/Button.svelte`, because TypeScript resolves `imports` patterns literally.
+
 ## Backend-to-Frontend Conventions
 
 - Render pages from `web` routes using `inertia.Render("Resource/Page", inertia.Props{...})`. Inertia routes must run `inertia.Middleware` (registered on the `web` middleware group in `bootstrap/app.go`).

@@ -1,6 +1,10 @@
 {
   "private": true,
   "type": "module",
+  "imports": {
+    "#css/*": "./resources/css/*",
+    "#js/*": "./resources/js/*"
+  },
   "scripts": {
     "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
     "dev:server": "go run github.com/air-verse/air@v1.67.4",
