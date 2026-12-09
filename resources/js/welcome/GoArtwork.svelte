@@ -123,12 +123,12 @@ and one task.Run fan-out forking to three goroutines and joining them. On hover 
 
 <div class="absolute inset-0 overflow-hidden" style:background-color={PALETTE.field}>
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_46%,rgba(255,255,245,0.09)_0%,rgba(36,40,18,0.22)_100%)] pointer-events-none"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_52%_46%,rgba(255,255,245,0.09)_0%,rgba(36,40,18,0.22)_100%)]"
   ></div>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
-    class="z-10 absolute inset-0 overflow-hidden pointer-events-none mix-blend-overlay"
+    class="pointer-events-none absolute inset-0 z-10 overflow-hidden mix-blend-overlay"
     width="100%"
     height="100%"
     preserveAspectRatio="none"
@@ -146,7 +146,7 @@ and one task.Run fan-out forking to three goroutines and joining them. On hover 
     aria-hidden="true"
     viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
     preserveAspectRatio="xMidYMid meet"
-    class="left-1/2 absolute inset-y-0 h-full aspect-[400/330] overflow-visible -translate-x-1/2"
+    class="absolute inset-y-0 left-1/2 aspect-[400/330] h-full -translate-x-1/2 overflow-visible"
   >
     <defs>
       <filter id={grain} x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">

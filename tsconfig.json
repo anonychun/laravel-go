@@ -13,10 +13,5 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["vite/client", "bun"]
   },
-  "include": [
-    "resources/js/**/*.ts",
-    "resources/js/**/*.svelte",
-    "vite.config.ts",
-    "svelte.config.js"
-  ]
+  "include": ["resources/js/**/*.ts", "resources/js/**/*.svelte", "vite.config.ts"]
 }

@@ -8,10 +8,6 @@
   let { laravelVersion }: Props = $props()
 </script>
 
-<svelte:head>
-  <title>Laravel</title>
-</svelte:head>
-
 {#snippet timelineDot()}
   <span class="relative bg-white py-1 dark:bg-[#161615]">
     <span

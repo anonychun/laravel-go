@@ -33,7 +33,7 @@ Import local files through the subpath imports in `package.json`: `#js/*` maps t
 
 - Write components in Svelte 5 runes mode with `<script lang="ts">`. Declare props with `let { ... }: Props = $props();` and type `Props` to match the Go `inertia.Props{...}` payload. Use `$state`, `$derived`, and `$effect` instead of Svelte 4 stores and `export let`.
 - Use `{#snippet}` and `{@render}` for small local pieces of markup, and `{@attach}` for DOM behavior such as listeners and animation.
-- Set the page title with `<svelte:head><title>...</title></svelte:head>`. The Svelte adapter has no `<Head>` component.
+- Set page titles and metadata on the Go side (`head.Merge`, `WithHead`, `head.Config`), since `resources/js/app.ts` enables `serverHead: true`. Reserve `<svelte:head>` for client-only tags that the server does not emit, because `<svelte:head>` does not add `data-inertia` and duplicates server-rendered `<title>` tags during SSR.
 - Always use Inertia's `<Link>` component (not `<a>` tags) for internal links so navigation stays client-side.
 - Prefer Inertia's `<Form>` component from `@inertiajs/svelte` for form submissions (it handles CSRF, validation errors, `processing`, and resets cleanly). Use `useForm` only when you need programmatic control, and never submit raw `<form>` elements without Inertia.
 - Always handle the initial `undefined` state with a loading or skeleton state when rendering deferred props.

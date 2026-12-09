@@ -11,6 +11,9 @@ export default defineConfig({
   },
   fmt: {
     svelte: true,
+    sortTailwindcss: {
+      stylesheet: "./resources/css/app.css",
+    },
     tabWidth: 2,
     semi: false,
     ignorePatterns: ["resources/views/**"],
