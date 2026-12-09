@@ -10,10 +10,10 @@ export default defineConfig({
     options: { denyWarnings: true, typeAware: true, typeCheck: true },
   },
   fmt: {
-    printWidth: 120,
-    tabWidth: 4,
-    singleQuote: true,
-    ignorePatterns: ["**/*.md", "resources/views/**"],
+    svelte: true,
+    tabWidth: 2,
+    semi: false,
+    ignorePatterns: ["resources/views/**"],
   },
   plugins: lazyPlugins(() => [
     laravel({

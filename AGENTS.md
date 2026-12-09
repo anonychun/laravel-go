@@ -24,7 +24,7 @@ This is a full-stack Laravel for Go application with an Inertia + Svelte 5 + Typ
 - Format Go: `gofmt -w .`
 - Install frontend dependencies: `bun install` (never use npm, yarn, or pnpm, and commit `bun.lock`)
 - Typecheck frontend: `bun run types:check`
-- Lint/format frontend: `bun run check` / `bun run check:fix`
+- Lint/format frontend: `bun run check` / `bun run check:fix` (`vp check` runs Oxfmt, Oxlint, and type checks with the `fmt` and `lint` blocks in `vite.config.ts`, then `svelte-check` runs)
 - Build frontend assets: `bun run build` (or `bun run build:ssr` for SSR, served with `bun run ssr`)
 
 ## Conventions

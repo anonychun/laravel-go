@@ -46,7 +46,8 @@ Import local files through the subpath imports in `package.json`: `#js/*` maps t
 ```sh
 bun install           # Install dependencies (Bun only, commit bun.lock)
 bun run types:check   # svelte-check typecheck of .svelte and .ts files
-bun run check         # Vite Plus lint/format check, then svelte-check
+bun run check         # vp check (Oxfmt, Oxlint, type checks), then svelte-check
+bun run check:fix     # Format and apply lint fixes with vp check --fix
 bun run build         # Production frontend build
 bun run build:ssr     # Production client + SSR build
 bun run ssr           # Run the SSR server (bootstrap/ssr/app.js) with Bun
