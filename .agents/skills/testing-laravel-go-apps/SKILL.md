@@ -94,16 +94,16 @@ func TestUsersCanCreateAPost(t *testing.T) {
 
 Pass `client` to each fake's `New` before sending requests. An application holds one fake of each kind, so keep the handle returned by the first call.
 
-| Subsystem | Fake |
-| --- | --- |
-| Queues | `queued := queuetest.New(client)` |
-| Mail | `emails := mailtest.New(client)` |
-| Notifications | `notifications := notificationtest.New(client)` |
-| Events | `dispatched := eventtest.New(client)` |
-| HTTP client | `http := httpclienttest.New(client)` |
-| Broadcasting | `broadcasts := broadcasttest.New(client)` |
-| Processes | `processes := processtest.New(client)` |
-| File storage | `tests.New(t, laraveltest.FakeDisk("public"))` |
+| Subsystem     | Fake                                                    |
+| ------------- | ------------------------------------------------------- |
+| Queues        | `queued := queuetest.New(client)`                       |
+| Mail          | `emails := mailtest.New(client)`                        |
+| Notifications | `notifications := notificationtest.New(client)`         |
+| Events        | `dispatched := eventtest.New(client)`                   |
+| HTTP client   | `http := httpclienttest.New(client)`                    |
+| Broadcasting  | `broadcasts := broadcasttest.New(client)`               |
+| Processes     | `processes := processtest.New(client)`                  |
+| File storage  | `tests.New(t, laraveltest.FakeDisk("public"))`          |
 | Feature flags | `feature.Fake(client.Context(), features.NewAPI, true)` |
 
 Prefer faking notifications as a whole (`notificationtest.New(client)`) rather than faking individual delivery channels like Slack or SMS separately. For custom application services, replace the field on `services.From(client.Context())` before sending requests.
